@@ -24,3 +24,7 @@ yarn-error.log*
 # misc
 .DS_Store
 notes.md
+
+# SSH keys
+nawee_deploy_key
+nawee_deploy_key.pub

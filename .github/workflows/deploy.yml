@@ -13,13 +13,11 @@ jobs:
         with:
           node-version: 18
       - run: npm ci && npm run build
-      - name: Deploy via SSH/rsync
-        uses: easingthemes/ssh-deploy@main
+      - name: Deploy via FTP
+        uses: SamKirkland/FTP-Deploy-Action@v4.3.5
         with:
-          SSH_PRIVATE_KEY: ${{ secrets.SSH_PRIVATE_KEY }}
-          REMOTE_HOST: ${{ secrets.REMOTE_HOST }}
-          REMOTE_USER: ${{ secrets.REMOTE_USER }}
-          REMOTE_PORT: 65002
-          SOURCE: "build/"
-          TARGET: "/public_html/"
-          ARGS: "-rlgoDzvc --delete -o ConnectTimeout=10"
+          server: ${{ secrets.FTP_HOST }}
+          username: ${{ secrets.FTP_USER }}
+          password: ${{ secrets.FTP_PASSWORD }}
+          local-dir: build/
+          server-dir: /public_html/
