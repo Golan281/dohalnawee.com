@@ -1,7 +1,7 @@
 import { afterEach, beforeEach, expect, test } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { HelmetProvider } from "react-helmet-async";
-import { MemoryRouter } from "react-router-dom";
+import { BrowserRouter, MemoryRouter } from "react-router-dom";
 import App from "./App";
 import { multiLangText } from "./lib/multiLang";
 
@@ -60,4 +60,23 @@ test("contact links are named and the email address is valid", () => {
   }
   expect(screen.getByRole("link", { name: /^Email/ }).getAttribute("href"))
     .toBe("mailto:Navekh.kim@gmail.com");
+});
+
+test.each([
+  ["/", "/home"],
+  ["/home", "/home"],
+  ["/projects", "/projects"],
+  ["/about", "/about"],
+  ["/contact", "/contact"],
+  ["/no/such/page", "/404"],
+])("%s opens %s", (path, expected) => {
+  window.history.replaceState(null, "", path);
+  render(
+    <HelmetProvider>
+      <BrowserRouter>
+        <App />
+      </BrowserRouter>
+    </HelmetProvider>
+  );
+  expect(window.location.pathname).toBe(expected);
 });

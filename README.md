@@ -38,7 +38,7 @@ Site designed and hand-coded in 2022. Deployment added in 2026. Tooling, securit
 ## What I'd do differently today
 
 - Give each language its own URL (`/en/about`), so search engines can index all three.
-- Pre-render the pages, since the content is static.
+- Pre-render the pages, since the content is static, or consider server-side rendering (SSR) to support SEO.
 - Use TypeScript, so a missing translation fails while editing.
 - Write tests from the start.
 
