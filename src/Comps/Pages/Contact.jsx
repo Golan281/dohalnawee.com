@@ -40,11 +40,14 @@ export const Contact = () => {
         <Box>
           <Grid
             templateColumns="repeat(3, 1fr)"
-            m={10}
+            w="fit-content"
+            mx="auto"
+            my={10}
             gap={4}
           >
             <a
               href="https://www.instagram.com/l.nawee/"
+              aria-label="Instagram"
               target="_blank"
               rel="noreferrer"
             >
@@ -52,6 +55,7 @@ export const Contact = () => {
             </a>
             <a
               href="https://www.facebook.com/naveklilhahoresh"
+              aria-label="Facebook"
               target="_blank"
               rel="noreferrer"
             >
@@ -59,26 +63,28 @@ export const Contact = () => {
             </a>
             <a
               href="https://www.linkedin.com/in/nave-klil-hahoresh-24724a18b/"
+              aria-label="LinkedIn"
               target="_blank"
               rel="noreferrer"
             >
               <RiLinkedinBoxFill size="2rem" />
             </a>
-            <a href="tel:+972522796119">
+            <a href="tel:+972522796119" aria-label="Phone: +972 52 2796 119">
               <MdLocalPhone size="2rem" />
-              <p className="contact-text">
+              <p className="contact-text" dir="ltr">
                 +972 52 2796 119
               </p>
             </a>
             <a
               href="https://play.google.com/store/apps/details?id=com.kakao.talk&hl=en&gl=US"
+              aria-label="KakaoTalk: nomok1"
               target="_blank"
               rel="noreferrer"
             >
               <RiKakaoTalkFill size="2rem" />{" "}
               <p className="contact-text">nomok1</p>
             </a>
-            <a href="mailto:contact@Navekh.kim@gmail.com">
+            <a href="mailto:Navekh.kim@gmail.com" aria-label="Email: Navekh.kim@gmail.com">
               <MdEmail size="2rem" />{" "}
               <p className="contact-text">
                 Navekh.kim@gmail.com

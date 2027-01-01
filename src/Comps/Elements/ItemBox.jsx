@@ -1,6 +1,4 @@
 //item box will hold single items
-import { LangContext } from "../../Contexts/LangContext";
-import { useContext } from "react";
 import React from "react";
 import {
   Box,
@@ -9,45 +7,42 @@ import {
   Image,
 } from "@chakra-ui/react";
 export const ItemBox = ({content}) => {
-    const { currentLang } = useContext(LangContext);
-    const flexDirection = (currentLang.lang !== 'HEB') ? "row-reverse" : "row";
+    const image = (
+      <Image
+        borderRadius="lg"
+        src={content.imgUrl}
+        alt={content.header}
+        objectFit="contain"
+      />
+    );
     return (
         <Box
         marginTop={{ base: "1", sm: "5" }}
         display="flex"
-        flexDirection={{ base: "column", sm: flexDirection }}
+        flexDirection={{ base: "column", sm: "row-reverse" }}
         justifyContent="space-between"
         className="word-break-normal"
       >
         <Box
           display="flex"
           flex="1"
-          marginRight="3"
+          marginEnd="3"
           position="relative"
           alignItems="center"
         >
           <Box
             width={{ base: "100%", sm: "85%" }}
             zIndex="2"
-            marginLeft={{ base: "0", sm: "5%" }}
+            marginStart={{ base: "0", sm: "5%" }}
             marginTop="5%"
           >
-            <Link
-              textDecoration="none"
-              _hover={{ textDecoration: "none" }}
-              href={content.linkUrl}
-              target="_blank"
-              rel="noreferrer"
-            >
-              {(content.imgUrl === "no-img") ? (<div></div>) : (
-                <Image
-                  borderRadius="lg"
-                  src={content.imgUrl}
-                  alt={content.header}
-                  objectFit="contain"
-                  />
-              )}
-            </Link>
+            {content.linkUrl ? (
+              <Link href={content.linkUrl} target="_blank" rel="noreferrer">
+                {image}
+              </Link>
+            ) : (
+              image
+            )}
           </Box>
           <Box
             zIndex="1"
@@ -69,8 +64,8 @@ export const ItemBox = ({content}) => {
           justifyContent="center"
           marginTop={{ base: "3", sm: "0" }}
         >
-          <Heading as="h2" size="md" m={0} className={(content.rtl === true ? 'rtl' : '')} fontFamily={'Helvetica'}>
-            {(content.linkUrl === 'no-link') ? (content.header) : (
+          <Heading as="h2" size="md" m={0} fontFamily={'Helvetica'}>
+            {(!content.linkUrl) ? (content.header) : (
             <Link
               textDecoration="none"
               _hover={{ textDecoration: "none" }}

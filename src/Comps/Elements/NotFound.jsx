@@ -1,7 +1,7 @@
 import { Box, Heading } from "@chakra-ui/react";
 export const NotFound = () => {
   return (
-    <Box m={4}>
+    <Box m={4} lang="en" dir="ltr">
       <Heading as="h1" size="xl" m={4}>
         404
       </Heading>

@@ -44,26 +44,30 @@ function App() {
       <ChakraProvider theme={theme}>
         <LangContext.Provider value={langContext}>
           <div className="App">
-            <header className="App-header">
-              <GlobalLangBar />
-              <GlobalNav />
-              <Routes>
-                <Route path="/home" exact element={<React.Fragment />} />
-                <Route
-                    path="/"
-                    exact element={<Navigate to="/home" replace />}
-                />
-                <Route
-                    path="/*"
-                    exact element={<Navigate to="/404" replace />}
-                />
-                <Route path="/contact" exact element={<Contact />} />
-                <Route path="/projects" exact element={<Portfolio />} />
-                <Route path="/about" exact element={<About />} />
-                <Route path='/404' element={<NotFound />} />
-              </Routes>
+            <div className="App-header">
+              <header>
+                <GlobalLangBar />
+                <GlobalNav />
+              </header>
+              <main>
+                <Routes>
+                  <Route path="/home" exact element={<React.Fragment />} />
+                  <Route
+                      path="/"
+                      exact element={<Navigate to="/home" replace />}
+                  />
+                  <Route
+                      path="/*"
+                      exact element={<Navigate to="/404" replace />}
+                  />
+                  <Route path="/contact" exact element={<Contact />} />
+                  <Route path="/projects" exact element={<Portfolio />} />
+                  <Route path="/about" exact element={<About />} />
+                  <Route path='/404' element={<NotFound />} />
+                </Routes>
+              </main>
               {(location.pathname !== "/home") && <GlobalFooter />}
-            </header>
+            </div>
           </div>
         </LangContext.Provider>
       </ChakraProvider>
