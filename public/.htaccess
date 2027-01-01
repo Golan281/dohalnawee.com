@@ -1,0 +1,12 @@
+Options -MultiViews
+
+<IfModule mod_headers.c>
+    Header always set Strict-Transport-Security "max-age=15552000"
+    Header always set X-Frame-Options "SAMEORIGIN"
+</IfModule>
+
+RewriteEngine On
+# The FTP deploy tool's file list must not be public
+RewriteRule ^\.ftp-deploy-sync-state\.json$ - [F]
+RewriteCond %{REQUEST_FILENAME} !-f
+RewriteRule ^ index.html [QSA,L]
