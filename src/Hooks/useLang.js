@@ -1,19 +1,31 @@
-import { useState } from "react"
+import { useEffect, useState } from "react";
 import { multiLangText } from "../lib/multiLang";
+
+const STORAGE_KEY = "lang";
+
+// localStorage throws when the browser blocks site data
+const readSavedLang = () => {
+  try {
+    const saved = localStorage.getItem(STORAGE_KEY);
+    return Object.hasOwn(multiLangText, saved) ? saved : "he";
+  } catch {
+    return "he";
+  }
+};
+
 export const useLang = () => {
-    //[0] is heb, [1] is eng, [2] is kr
-    const [currentLang,setCurrentLang] = useState(multiLangText[0]);
-    const switchToEng = () => {
-        setCurrentLang(multiLangText[1]);
-        return multiLangText[1];
+  const [lang, setLang] = useState(readSavedLang);
+  const currentLang = multiLangText[lang];
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+    document.documentElement.dir = currentLang.dir;
+    try {
+      localStorage.setItem(STORAGE_KEY, lang);
+    } catch {
+      // The choice just won't survive a refresh
     }
-    const switchToHeb = () => {
-        setCurrentLang(multiLangText[0]);
-        return multiLangText[0];
-    }
-    const switchToKor = () => {
-        setCurrentLang(multiLangText[2]);
-        return multiLangText[2];
-    }
-    return { currentLang, setCurrentLang, switchToEng, switchToHeb, switchToKor };
-}
+  }, [lang, currentLang]);
+
+  return { currentLang, setLang };
+};

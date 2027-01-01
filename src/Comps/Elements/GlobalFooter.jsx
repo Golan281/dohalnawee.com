@@ -18,9 +18,6 @@ export const GlobalFooter = () => {
           size="lg"
           m={4}
           fontFamily={'Suez One'}
-          className={
-            currentLang.lang !== "ENG" ? "rtl" : ""
-          }
         >
           {callToAction.header}
         </Heading>
@@ -48,7 +45,7 @@ export const GlobalFooter = () => {
         </Center>
         <br></br>
         <Center p={2}>
-          <Box fontFamily={"Helvetica"}>
+          <Box fontFamily={"Helvetica"} dir="ltr">
             <p>
               &#169; All rights reserved to Nave Klil
               hahoresh 나베 클릴 {year}
@@ -65,7 +62,7 @@ export const GlobalFooter = () => {
               <br></br>
               Developed with &#128156; by{" "}
               <a
-                href="https://golandev.tech/"
+                href="https://golan.fm/"
                 target="_blank"
                 rel="noreferrer"
               >

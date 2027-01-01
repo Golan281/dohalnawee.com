@@ -127,7 +127,7 @@ const Portfolio = () => {
             </h2>
           </a>
         </div>
-        <Center m={10}>|
+        <Center m={10}>
           <img
             src={korean_friday_sm}
             className="portfolio-img"
